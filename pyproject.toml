@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sshaudit"
+version = "1.0.0"
+description = "Audit every SSH server on the internal network — Linux hosts, appliances, switches, storage, hypervisors — for SSH-1, weak key exchange / cipher / MAC / host-key algorithms, Terrapin (CVE-2023-48795), weak, DSA or cloned host keys, password and unauthenticated logins, and server versions with known CVEs, using a pure-Python SSH-2 client that never sends a credential."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "ssh", "openssh", "terrapin", "host-key", "ciphers", "regresshion", "dropbear"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/SSHAudit"
+Issues = "https://github.com/BegdeBekir/SSHAudit/issues"
+
+[project.scripts]
+sshaudit = "sshaudit.cli:main"
+
+[tool.setuptools]
+packages = ["sshaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
