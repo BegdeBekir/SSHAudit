@@ -4,6 +4,10 @@
 
 **Audit every SSH server on the internal network — Linux hosts, appliances, switches, storage, hypervisors — for SSH-1, weak key exchange / cipher / MAC / host-key algorithms, Terrapin (CVE-2023-48795), weak, DSA or cloned host keys, password and unauthenticated logins, and server versions with known CVEs, using a pure-Python SSH-2 client that never sends a credential.**
 
+![SSHAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 SSHAudit speaks SSH-2 itself: identification exchange, KEXINIT, a real key exchange (curve25519-sha256 or the MODP
 groups 14 / 16 / 1, implemented in pure Python) and the encrypted transport (aes128-ctr with hmac-sha2-256 or
 hmac-sha1, AES from the toolkit's own implementation). That is enough to read **every host key** — one exchange per
